@@ -1,0 +1,45 @@
+<section class="h-full"> 
+  
+	<div class="overflow-x-auto rounded-box border border-base-content/5 h-full w-full p-3">  
+    
+
+		@if (loading()) {
+			<div class="flex items-center gap-3">
+				<span class="loading loading-spinner loading-md"></span>
+				<span>Cargando…</span>
+			</div>
+		} @else if (error()) {
+			<div class="alert alert-error flex items-center justify-between">
+				<span>{{ error() }}</span>
+			</div>
+		} @else if (rows().length === 0) {
+			<div class="alert">
+			  <span>No hay datos para mostrar.</span>
+			</div>
+		} @else {
+			<table class="table table-sm table-pin-rows table-pin-cols">
+				<thead>
+					<tr>
+						@for (c of columns(); track $index) {
+							<th>{{ c.header }}</th>
+						}
+					</tr>
+				</thead>
+				<tbody>
+					@for (row of rows(); track $index){
+						<tr>
+							@for (c of columns(); track $index){
+								@let v = c.cell(row);
+								<td>
+									{{ c.render ? c.render(v, row) : (v ?? '-') }}
+								</td>
+						}
+						</tr>
+					}
+				</tbody>
+			</table>
+		}
+
+	</div>
+      
+</section> 

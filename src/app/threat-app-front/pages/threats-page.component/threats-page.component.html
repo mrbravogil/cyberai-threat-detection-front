@@ -1,0 +1,25 @@
+<section class="h-full grid grid-cols-4 grid-rows-4 gap-5">
+    <div class="col-start-1 row-start-1 row-end-3 h-[95%]">
+        <app-doughnut-chart [data]="donDosData()"></app-doughnut-chart>       
+    </div>
+    <div class="col-start-1 row-start-3 row-end-6 h-[95%]">
+        <app-doughnut-chart [data]="donPortsData()"></app-doughnut-chart>        
+    </div>
+    <div class="col-start-2 col-end-5 row-span-1">
+        <app-stats 
+        [totalPredictions]="stats()!.totalPredictions" 
+        [totalAttacks]="stats()!.totalAttacks" 
+        [attackRate]="stats()!.attackRate"
+        [byType]="byTypeList()"></app-stats>      
+    </div>
+    <div class="col-start-2 col-end-5 row-start-2 row-end-5">
+        <app-data-table 
+        [loading]="loading()" 
+        [error]="error()" 
+        [rows]="predictions()" 
+        [columns]="columns">
+        <!-- (searchChange)="onSearchChange($event)" -->  
+        </app-data-table>     
+    </div>    
+    
+</section>

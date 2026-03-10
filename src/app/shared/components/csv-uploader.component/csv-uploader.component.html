@@ -1,0 +1,27 @@
+<fieldset class="fieldset">
+    <span class="fieldset-legend font-bold">Predict with AI</span>
+    <section class="flex gap-2">
+        <div>
+            <input type="file" accept=".csv, text/csv" class="file-input file-input-sm" (change)="onFileInput($event)" />
+
+            @if (fileName()) {
+                <p class="mt-2"><strong>Archivo:</strong> {{ fileName() }}</p>
+            }
+
+            @if (localError()) {
+                <p class="error mt-2">{{ localError() }}</p>
+            }
+        </div>
+
+        <button 
+        type="button" 
+        (click)="submit()" 
+        [disabled]="disabled() || !selectedFile"
+        class="btn btn-sm btn-primary">
+        Send
+        </button>
+    </section>
+@if (error()) { 
+        <p class="error">{{ error() }}</p> 
+      }
+</fieldset>

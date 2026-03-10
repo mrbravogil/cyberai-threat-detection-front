@@ -1,0 +1,32 @@
+<div class="grid grid-cols-5 grid-rows-8 gap-4 h-full">
+    
+    <div class="col-start-1 row-start-1 row-end-4 text-base-100 text-center rounded-xl">
+        <app-bar-chart [data]="barAllData()"></app-bar-chart>
+    </div>
+    <div class="col-start-2 row-start-1 row-end-4 text-base-100 text-center rounded-xl">
+        <app-bar-chart [data]="barDosData()"></app-bar-chart>
+    </div>
+    <div class="col-start-3 row-start-1 row-end-4 text-base-100 text-center rounded-xl">
+        <app-bar-chart [data]="barPortDdosData()"></app-bar-chart>
+    </div>
+    <div class="col-start-4 row-start-1 row-end-4 text-base-100 text-center rounded-xl">
+        <app-doughnut-chart [data]="donPortsData()"></app-doughnut-chart>
+    </div>
+    <div class="col-start-5 row-start-1 row-end-4 text-base-100 text-center rounded-xl">
+        <app-doughnut-chart [data]="donDosData()"></app-doughnut-chart>
+    </div>
+    <div class="col-start-1 col-end-4 row-start-4 row-end-9 text-base-100 text-center rounded-xl">
+        <app-line-chart [data]="lineAllData()"></app-line-chart>
+    </div>
+    <div class="col-start-4 row-start-4 row-end-9 text-base-content text-center rounded-xl">
+        <app-alert-card></app-alert-card>
+    </div>
+    <div class="col-start-5 row-start-4 row-end-9 text-base-content text-center rounded-xl">
+        <app-data-table 
+        [loading]="loadingAlerts()" 
+        [error]="errorMsg()" 
+        [rows]="alerts()" 
+        [columns]="columns">
+        </app-data-table>
+    </div>
+  </div>

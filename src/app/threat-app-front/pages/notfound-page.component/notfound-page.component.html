@@ -1,0 +1,14 @@
+<div class="grid grid-cols-4 grid-rows-10 gap-4 h-full">
+    <div class="col-start-1 col-end-3 row-start-1 row-end-6">
+        <app-bar-chart [data]="barAllData()"></app-bar-chart>
+    </div>
+    <div class="col-start-3 col-end-5 row-start-1 row-end-6">
+        <app-line-chart [data]="lineAllData()"></app-line-chart>
+    </div>
+    <div class="col-start-1 col-end-3 row-start-6 row-end-11">
+        <app-doughnut-chart [data]="donDosData()"></app-doughnut-chart>
+    </div>
+    <div class="col-start-3 col-end-5 row-start-6 row-end-11">
+        <app-line-chart [data]="lineAllData()"></app-line-chart>
+    </div>
+</div>

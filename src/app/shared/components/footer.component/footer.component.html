@@ -1,0 +1,21 @@
+<footer class="navbar">
+    <div class="navbar-start">        
+        <button routerLink="/app/docs" class="btn font-bold">Docs</button>
+    </div>
+    <div class="navbar-center lg:flex bg-base-300 rounded-xl p-3">
+        <img src="assets/img/app-logo-azul.png" alt="App Logo" class="w-5">
+        <a href="https://github.com/mrbravogil" target="_blank"><p><b class="text-lg">cyberAI</b> by Maria Bravo</p></a>
+    </div>
+    @if (authService.authStatus() === 'authenticated') {
+      <div class="navbar-end gap-5">
+          <app-csv-uploader [disabled]="isSubmitting()" (upload)="onUpload($event)"></app-csv-uploader> 
+      </div>
+    } @else {
+      <div class="navbar-end gap-5">
+        <fieldset class="fieldset">
+            <span routerLink="/auth" class="btn font-bold">Predict with AI</span>
+          </fieldset>
+      </div>
+    }
+    
+</footer>

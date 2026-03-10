@@ -1,0 +1,32 @@
+@import "tailwindcss";
+  @plugin "daisyui" {
+    themes: synthwave;
+  }
+
+  /* primary            - rgb(255, 92, 168)
+primary-content    - rgb(122, 16, 64)
+
+secondary          - rgb(102, 216, 255)
+secondary-content  - rgb(20, 74, 92)
+
+accent             - rgb(255, 168, 0)
+accent-content     - rgb(92, 48, 0)
+
+neutral            - rgb(76, 68, 255)
+neutral-content    - rgb(210, 220, 255)
+
+base-100           - rgb(10, 9, 40)
+base-200           - rgb(16, 18, 52)
+base-300           - rgb(23, 27, 64)
+base-content       - rgb(144, 173, 254)
+
+info               - rgb(0, 182, 250)
+info-content       - rgb(0, 42, 63)
+
+success            - rgb(66, 230, 164)
+success-content    - rgb(0, 63, 44)
+
+warning            - rgb(255, 226, 0)
+warning-content    - rgb(92, 63, 0)
+
+error              - rgb(255, 138, 128) */

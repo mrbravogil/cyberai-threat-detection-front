@@ -1,0 +1,24 @@
+<div class="navbar bg-base-100 shadow-sm">
+    <div class="navbar-start">
+      <a routerLink="/" class="btn btn-ghost text-xl"><img src="assets/img/app-logo-azul.png" alt="App Logo" class="w-10">cyberAI</a>
+    </div>
+    <div class="navbar-center lg:flex bg-base-300 rounded-xl px-1">
+      <ul class="menu menu-horizontal px-2 py-3">
+        <li><a routerLink="/app/dashboard"><img src="assets/img/dash-azul-icon.png" alt="App Logo" class="w-5">Dashboard</a></li>
+        <li><a routerLink="/app/findings"><img src="assets/img/lupa-azul-icon.png" alt="App Logo" class="w-5">Findings</a></li>
+        <li><a routerLink="/app/threat"><img src="assets/img/threats-azul-icon.png" alt="App Logo" class="w-5">Threats</a></li>
+        <li><a routerLink="/app/docs"><img src="assets/img/file-icon.png" alt="App Logo" class="w-5">Docs</a></li>
+      </ul>
+    </div>
+    @if (authService.authStatus() === 'authenticated') {
+      <div class="navbar-end gap-5">
+        <p class="text-sm underline">{{ username() }}</p> 
+        <a routerLink="/auth" class="btn btn-primary" (click)="authService.logout()">Logout</a>
+      </div>
+    } @else {
+      <div class="navbar-end items-center gap-5">
+        <p class="text-accent text-sm underline">Unregistered user</p>
+        <a routerLink="/auth" class="btn btn-primary">Login</a>
+      </div>
+    }
+  </div>
