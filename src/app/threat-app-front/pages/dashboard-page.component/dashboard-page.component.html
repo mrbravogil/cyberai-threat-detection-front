@@ -1,27 +1,26 @@
-<div class="grid grid-cols-5 grid-rows-8 gap-4 h-full">
-    
-    <div class="col-start-1 row-start-1 row-end-4 text-base-100 text-center rounded-xl">
+<div class="grid h-full gap-4 max-[1280px]:grid-cols-1 min-[1281px]:grid-cols-5 min-[1281px]:grid-rows-8">
+    <div class="text-base-100 text-center rounded-xl max-[1280px]:col-auto min-[1281px]:col-start-1 min-[1281px]:row-start-1 min-[1281px]:row-end-4">
         <app-bar-chart [data]="barAllData()"></app-bar-chart>
     </div>
-    <div class="col-start-2 row-start-1 row-end-4 text-base-100 text-center rounded-xl">
+    <div class="text-base-100 text-center rounded-xl max-[1280px]:col-auto min-[1281px]:col-start-2 min-[1281px]:row-start-1 min-[1281px]:row-end-4">
         <app-bar-chart [data]="barDosData()"></app-bar-chart>
     </div>
-    <div class="col-start-3 row-start-1 row-end-4 text-base-100 text-center rounded-xl">
+    <div class="text-base-100 text-center rounded-xl max-[1280px]:col-auto min-[1281px]:col-start-3 min-[1281px]:row-start-1 min-[1281px]:row-end-4">
         <app-bar-chart [data]="barPortDdosData()"></app-bar-chart>
     </div>
-    <div class="col-start-4 row-start-1 row-end-4 text-base-100 text-center rounded-xl">
+    <div class="text-base-100 text-center rounded-xl max-[1280px]:col-auto min-[1281px]:col-start-4 min-[1281px]:row-start-1 min-[1281px]:row-end-4">
         <app-doughnut-chart [data]="donPortsData()"></app-doughnut-chart>
     </div>
-    <div class="col-start-5 row-start-1 row-end-4 text-base-100 text-center rounded-xl">
+    <div class="text-base-100 text-center rounded-xl max-[1280px]:col-auto min-[1281px]:col-start-5 min-[1281px]:row-start-1 min-[1281px]:row-end-4">
         <app-doughnut-chart [data]="donDosData()"></app-doughnut-chart>
     </div>
-    <div class="col-start-1 col-end-4 row-start-4 row-end-9 text-base-100 text-center rounded-xl">
+    <div class="text-base-100 text-center rounded-xl max-[1280px]:col-auto min-[1281px]:col-start-1 min-[1281px]:col-end-4 min-[1281px]:row-start-4 min-[1281px]:row-end-9">
         <app-line-chart [data]="lineAllData()"></app-line-chart>
     </div>
-    <div class="col-start-4 row-start-4 row-end-9 text-base-content text-center rounded-xl">
+    <div class="text-base-content text-center rounded-xl max-[1280px]:col-auto min-[1281px]:col-start-4 min-[1281px]:row-start-4 min-[1281px]:row-end-9">
         <app-alert-card></app-alert-card>
     </div>
-    <div class="col-start-5 row-start-4 row-end-9 text-base-content text-center rounded-xl">
+    <div class="text-base-content text-center rounded-xl max-[1280px]:col-auto min-[1281px]:col-start-5 min-[1281px]:row-start-4 min-[1281px]:row-end-9">
         <app-data-table 
         [loading]="loadingAlerts()" 
         [error]="errorMsg()" 
@@ -29,4 +28,4 @@
         [columns]="columns">
         </app-data-table>
     </div>
-  </div>
+</div>

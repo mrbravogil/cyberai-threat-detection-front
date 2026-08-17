@@ -63,7 +63,7 @@ export class NotfoundPageComponent implements OnInit{
             this.loading.set(false);
           }, 900);
         },
-        error: () => this.error.set('No se pudieron cargar las predicciones.')
+        error: () => this.error.set('Could not load predictions.')
       })
     
   }

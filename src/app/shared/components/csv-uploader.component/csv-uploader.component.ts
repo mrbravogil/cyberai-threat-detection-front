@@ -33,7 +33,7 @@ export class CsvUploader {
     }
     if (!file.name.toLowerCase().endsWith('.csv')) {
       this._selectedFile.set(null);
-      this._localError.set('El archivo debe ser .csv');
+      this._localError.set('The file must be a .csv');
       return;
     }
     this._selectedFile.set(file);

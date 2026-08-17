@@ -7,7 +7,7 @@ Chart.register(...registerables);
   selector: 'app-bar-chart',
   imports: [],
   template: `
-  <section class="w-full shadow-sm bg-base-300 rounded-xl p-4 h-full">
+  <section class="w-full h-full shadow-sm bg-base-300 rounded-xl p-4">
   <canvas #chartCanvas></canvas>
   </section>`
 })

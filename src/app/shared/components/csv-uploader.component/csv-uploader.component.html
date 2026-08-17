@@ -5,7 +5,7 @@
             <input type="file" accept=".csv, text/csv" class="file-input file-input-sm" (change)="onFileInput($event)" />
 
             @if (fileName()) {
-                <p class="mt-2"><strong>Archivo:</strong> {{ fileName() }}</p>
+                <p class="mt-2"><strong>File:</strong> {{ fileName() }}</p>
             }
 
             @if (localError()) {

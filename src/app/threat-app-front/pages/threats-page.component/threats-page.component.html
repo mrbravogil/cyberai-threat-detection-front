@@ -1,25 +1,24 @@
-<section class="h-full grid grid-cols-4 grid-rows-4 gap-5">
-    <div class="col-start-1 row-start-1 row-end-3 h-[95%]">
-        <app-doughnut-chart [data]="donDosData()"></app-doughnut-chart>       
+<section class="h-full grid gap-5 max-[1280px]:grid-cols-1 min-[1281px]:grid-cols-4 min-[1281px]:grid-rows-4">
+    <div class="max-[1280px]:col-auto min-[1281px]:col-start-1 min-[1281px]:row-start-1 min-[1281px]:row-end-3 min-[1281px]:h-[95%]">
+        <app-doughnut-chart [data]="donDosData()"></app-doughnut-chart>
     </div>
-    <div class="col-start-1 row-start-3 row-end-6 h-[95%]">
-        <app-doughnut-chart [data]="donPortsData()"></app-doughnut-chart>        
+    <div class="max-[1280px]:col-auto min-[1281px]:col-start-1 min-[1281px]:row-start-3 min-[1281px]:row-end-6 min-[1281px]:h-[95%]">
+        <app-doughnut-chart [data]="donPortsData()"></app-doughnut-chart>
     </div>
-    <div class="col-start-2 col-end-5 row-span-1">
+    <div class="max-[1280px]:col-auto min-[1281px]:col-start-2 min-[1281px]:col-end-5 min-[1281px]:row-span-1">
         <app-stats 
         [totalPredictions]="stats()!.totalPredictions" 
         [totalAttacks]="stats()!.totalAttacks" 
         [attackRate]="stats()!.attackRate"
-        [byType]="byTypeList()"></app-stats>      
+        [byType]="byTypeList()"></app-stats>
     </div>
-    <div class="col-start-2 col-end-5 row-start-2 row-end-5">
+    <div class="max-[1280px]:col-auto min-[1281px]:col-start-2 min-[1281px]:col-end-5 min-[1281px]:row-start-2 min-[1281px]:row-end-5">
         <app-data-table 
         [loading]="loading()" 
         [error]="error()" 
         [rows]="predictions()" 
         [columns]="columns">
-        <!-- (searchChange)="onSearchChange($event)" -->  
-        </app-data-table>     
-    </div>    
-    
+        <!-- (searchChange)="onSearchChange($event)" -->
+        </app-data-table>
+    </div>
 </section>

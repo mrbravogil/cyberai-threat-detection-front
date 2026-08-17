@@ -3,10 +3,10 @@ class="h-full"
 [formGroup]="alertForm"
 (ngSubmit)="onSubmit()"> 
     
-     <div class="overflow-x-auto rounded-box border border-base-content/5 h-full w-full pt-5">  
+     <div class="overflow-x-auto rounded-box border border-base-content/5 h-full w-full xl:p-3">  
      
-        <fieldset class="fieldsetflex flex-col items-center">
-            <legend class="fieldset-legend py-5">Security Alert Intake</legend>
+        <fieldset class=" flex-col items-center">
+            <legend class="fieldset-legend xl:py-5 pr-5">Security Alert Intake</legend>
             <input type="text" placeholder="Title" required formControlName="name" class="input input-sm my-2 text-md text-gray-400 w-[90%]" />
             <textarea class="textarea h-45 w-[90%] text-gray-400" placeholder="Details" required formControlName="details"></textarea>
             @if (authService.authStatus() === 'authenticated') {
@@ -28,7 +28,7 @@ class="h-full"
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <div class="flex flex-col">
-          <p>Por favor, revise la información ingresada. </p>
+          <p>Please review the information entered.</p>
         </div>
       </div>
   }

@@ -1,8 +1,28 @@
 <div class="navbar bg-base-100 shadow-sm">
-    <div class="navbar-start">
-      <a routerLink="/" class="btn btn-ghost text-xl"><img src="assets/img/app-logo-azul.png" alt="App Logo" class="w-10">cyberAI</a>
+    <div class="navbar-start gap-2">
+      <div class="dropdown lg:hidden">
+        <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </div>
+        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-10 w-52 rounded-box bg-base-100 p-2 shadow">
+          <li><a routerLink="/app/dashboard">Dashboard</a></li>
+          <li><a routerLink="/app/findings">Findings</a></li>
+          <li><a routerLink="/app/threat">Threats</a></li>
+          <li><a routerLink="/app/docs">Docs</a></li>
+        </ul>
+      </div>
+
+      <a routerLink="/" class="btn btn-ghost text-xl">
+        <img src="assets/img/app-logo-azul.png" alt="App Logo" class="w-10">
+      </a>
+      <div class="navbar-center lg:flex bg-base-300 rounded-xl p-3">
+        <a href="https://github.com/mrbravogil" target="_blank"><p><b class="text-lg">cyberAI</b> by Maria Bravo</p></a>
+      </div>
     </div>
-    <div class="navbar-center lg:flex bg-base-300 rounded-xl px-1">
+
+    <div class="navbar-center hidden bg-base-300 rounded-xl px-1 lg:flex">
       <ul class="menu menu-horizontal px-2 py-3">
         <li><a routerLink="/app/dashboard"><img src="assets/img/dash-azul-icon.png" alt="App Logo" class="w-5">Dashboard</a></li>
         <li><a routerLink="/app/findings"><img src="assets/img/lupa-azul-icon.png" alt="App Logo" class="w-5">Findings</a></li>
@@ -10,15 +30,16 @@
         <li><a routerLink="/app/docs"><img src="assets/img/file-icon.png" alt="App Logo" class="w-5">Docs</a></li>
       </ul>
     </div>
+
     @if (authService.authStatus() === 'authenticated') {
-      <div class="navbar-end gap-5">
-        <p class="text-sm underline">{{ username() }}</p> 
-        <a routerLink="/auth" class="btn btn-primary" (click)="authService.logout()">Logout</a>
+      <div class="navbar-end gap-2 sm:gap-5">
+        <p class="hidden text-sm underline sm:block">{{ username() }}</p>
+        <a routerLink="/auth" class="btn btn-primary btn-sm sm:btn-md" (click)="authService.logout()">Logout</a>
       </div>
     } @else {
-      <div class="navbar-end items-center gap-5">
-        <p class="text-accent text-sm underline">Unregistered user</p>
-        <a routerLink="/auth" class="btn btn-primary">Login</a>
+      <div class="navbar-end items-center gap-2 sm:gap-5">
+        <p class="hidden text-accent text-sm underline sm:block">Unregistered user</p>
+        <a routerLink="/auth" class="btn btn-primary btn-sm sm:btn-md">Login</a>
       </div>
     }
   </div>

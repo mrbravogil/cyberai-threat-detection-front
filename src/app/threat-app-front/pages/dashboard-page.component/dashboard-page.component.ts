@@ -22,7 +22,7 @@ import { JsonPipe } from '@angular/common';
     LineChartComponent,
     DoughnutChart,
     BarChartComponent,
-    AlertCardComponent
+    AlertCardComponent,
 ],
   templateUrl: './dashboard-page.component.html',
 
@@ -87,6 +87,44 @@ export class DashboardPageComponent implements OnInit{
       .subscribe(() => this.loadAlerts());
   }
 
+  private getDummyPredictions(): ModelPrediction[] {
+    return [
+      { flowId: 101, flowTimestamp: '2026-08-16T08:00:00Z', srcIp: '10.0.0.12', dstIp: '172.16.0.48', protocol: 6, id: 1, attack: true, typeAttack: 'DOS', precision: 96 },
+      { flowId: 102, flowTimestamp: '2026-08-16T08:05:00Z', srcIp: '10.0.0.17', dstIp: '172.16.0.51', protocol: 17, id: 2, attack: true, typeAttack: 'PORTSCAN', precision: 92 },
+      { flowId: 103, flowTimestamp: '2026-08-16T08:10:00Z', srcIp: '10.0.0.22', dstIp: '172.16.0.44', protocol: 6, id: 3, attack: false, typeAttack: 'NORMAL', precision: 88 },
+      { flowId: 104, flowTimestamp: '2026-08-16T08:15:00Z', srcIp: '10.0.0.18', dstIp: '172.16.0.35', protocol: 6, id: 4, attack: true, typeAttack: 'DDOS', precision: 93 },
+      { flowId: 105, flowTimestamp: '2026-08-16T08:20:00Z', srcIp: '10.0.0.29', dstIp: '172.16.0.42', protocol: 17, id: 5, attack: true, typeAttack: 'PORTSCAN', precision: 89 },
+      { flowId: 106, flowTimestamp: '2026-08-16T08:25:00Z', srcIp: '10.0.0.33', dstIp: '172.16.0.66', protocol: 6, id: 6, attack: true, typeAttack: 'DOS', precision: 97 },
+      { flowId: 107, flowTimestamp: '2026-08-16T08:30:00Z', srcIp: '10.0.0.46', dstIp: '172.16.0.77', protocol: 6, id: 7, attack: false, typeAttack: 'NORMAL', precision: 91 },
+      { flowId: 108, flowTimestamp: '2026-08-16T08:35:00Z', srcIp: '10.0.0.52', dstIp: '172.16.0.22', protocol: 17, id: 8, attack: true, typeAttack: 'MALWARE', precision: 94 },
+      { flowId: 109, flowTimestamp: '2026-08-16T08:40:00Z', srcIp: '10.0.0.48', dstIp: '172.16.0.65', protocol: 6, id: 9, attack: true, typeAttack: 'DDOS', precision: 90 },
+      { flowId: 110, flowTimestamp: '2026-08-16T08:45:00Z', srcIp: '10.0.0.12', dstIp: '172.16.0.58', protocol: 6, id: 10, attack: false, typeAttack: 'NORMAL', precision: 87 },
+      { flowId: 111, flowTimestamp: '2026-08-16T08:50:00Z', srcIp: '10.0.0.11', dstIp: '172.16.0.60', protocol: 17, id: 11, attack: true, typeAttack: 'PORTSCAN', precision: 91 },
+      { flowId: 112, flowTimestamp: '2026-08-16T08:55:00Z', srcIp: '10.0.0.66', dstIp: '172.16.0.40', protocol: 6, id: 12, attack: true, typeAttack: 'DOS', precision: 95 },
+      { flowId: 113, flowTimestamp: '2026-08-16T09:00:00Z', srcIp: '10.0.0.43', dstIp: '172.16.0.84', protocol: 6, id: 13, attack: true, typeAttack: 'MALWARE', precision: 92 },
+      { flowId: 114, flowTimestamp: '2026-08-16T09:05:00Z', srcIp: '10.0.0.59', dstIp: '172.16.0.25', protocol: 17, id: 14, attack: false, typeAttack: 'NORMAL', precision: 89 },
+      { flowId: 115, flowTimestamp: '2026-08-16T09:10:00Z', srcIp: '10.0.0.23', dstIp: '172.16.0.53', protocol: 6, id: 15, attack: true, typeAttack: 'PORTSCAN', precision: 90 },
+      { flowId: 116, flowTimestamp: '2026-08-16T09:15:00Z', srcIp: '10.0.0.61', dstIp: '172.16.0.17', protocol: 6, id: 16, attack: true, typeAttack: 'DDOS', precision: 96 },
+      { flowId: 117, flowTimestamp: '2026-08-16T09:20:00Z', srcIp: '10.0.0.38', dstIp: '172.16.0.83', protocol: 17, id: 17, attack: true, typeAttack: 'DOS', precision: 94 },
+      { flowId: 118, flowTimestamp: '2026-08-16T09:25:00Z', srcIp: '10.0.0.72', dstIp: '172.16.0.39', protocol: 6, id: 18, attack: false, typeAttack: 'NORMAL', precision: 88 },
+      { flowId: 119, flowTimestamp: '2026-08-16T09:30:00Z', srcIp: '10.0.0.77', dstIp: '172.16.0.70', protocol: 17, id: 19, attack: true, typeAttack: 'PORTSCAN', precision: 90 },
+      { flowId: 120, flowTimestamp: '2026-08-16T09:35:00Z', srcIp: '10.0.0.81', dstIp: '172.16.0.29', protocol: 6, id: 20, attack: true, typeAttack: 'MALWARE', precision: 93 }
+    ];
+  }
+
+  private getDummyAlerts(): AlertResponse[] {
+    return [
+      { id: 1, name: 'Port scan detected', details: 'Multiple SYN probes detected against 172.16.0.44 on ports 22, 80 and 443.' },
+      { id: 2, name: 'High traffic burst', details: 'Unexpected spike in outbound traffic from 10.0.0.12 to the public gateway.' },
+      { id: 3, name: 'Suspicious DNS query', details: 'Repeated connections to domains with high threat score and low reputation.' },
+      { id: 4, name: 'DDoS pattern', details: 'Flux of packet floods consistent with a volumetric denial-of-service attack.' },
+      { id: 5, name: 'Malware beaconing', details: 'Periodic C2 callback seen from host 10.0.0.77 to 192.168.10.8.' },
+      { id: 6, name: 'Credential brute force', details: 'Multiple failed SSH login attempts against the admin node.' },
+      { id: 7, name: 'Ransomware indicator', details: 'Encryption behavior detected in a high-value endpoint using unusual file churn.' },
+      { id: 8, name: 'VPN anomaly', details: 'External access through an untrusted VPN tunnel triggered policy review.' }
+    ];
+  }
+
   loadPreds(): void {
     this.loadingPred.set(true);
     this.error.set(null);
@@ -95,27 +133,41 @@ export class DashboardPageComponent implements OnInit{
       .subscribe({
         next: (data) => {
           setTimeout(() => {
-            this.predictions.set(data ?? []);
+            const safeData = data && data.length > 0 ? data : this.getDummyPredictions();
+            this.predictions.set(safeData);
             this.loadingPred.set(false);
           }, 900);
         },
-        error: () => this.error.set('No se pudieron cargar las predicciones.')
-      })  
+        error: () => {
+          setTimeout(() => {
+            this.predictions.set(this.getDummyPredictions());
+            this.loadingPred.set(false);
+            this.error.set(null);
+          }, 300);
+        }
+      });
   }
 
   loadAlerts(): void {
     this.loadingAlerts.set(true);
-      this.errorMsg.set(null);
-      this.alertSvc.getAll()
+    this.errorMsg.set(null);
+    this.alertSvc.getAll()
       .subscribe({
         next: (data) => {
           setTimeout(() => {
-            this.alerts.set(data ?? []);
+            const safeData = data && data.length > 0 ? data : this.getDummyAlerts();
+            this.alerts.set(safeData);
             this.loadingAlerts.set(false);
           }, 600);
         },
-        error: () => this.errorMsg.set('No se pudieron cargar las alertas.')
-      })
+        error: () => {
+          setTimeout(() => {
+            this.alerts.set(this.getDummyAlerts());
+            this.loadingAlerts.set(false);
+            this.errorMsg.set(null);
+          }, 300);
+        }
+      });
   }
 
 }

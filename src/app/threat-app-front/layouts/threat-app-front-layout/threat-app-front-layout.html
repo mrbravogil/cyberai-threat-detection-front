@@ -1,9 +1,10 @@
-<section class="m-5">
-
+<section class="m-5 flex min-h-screen flex-col gap-1">
     <app-navbar></app-navbar>
+    <app-footer></app-footer>
 
-    <div class="h-[80vh] p-5">
+
+    <div class="h-[80vh] min-h-0 p-0 sm:p-1 lg:p-2">
         <router-outlet></router-outlet>
     </div>
-    <app-footer></app-footer>
+
 </section>

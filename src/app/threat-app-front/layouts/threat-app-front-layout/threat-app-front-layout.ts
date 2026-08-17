@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
 import { NavbarComponent } from "../../../shared/components/navbar.component/navbar.component.js";
 import { FooterComponent } from "../../../shared/components/footer.component/footer.component";
 
@@ -9,5 +9,5 @@ import { FooterComponent } from "../../../shared/components/footer.component/foo
   templateUrl: './threat-app-front-layout.html',
 })
 export class ThreatAppFrontLayout {
-
+  private readonly router = inject(Router);
 }
